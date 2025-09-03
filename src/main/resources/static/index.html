@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Java App Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🚀 Simple Java Web Application</h1>
+        <p>A minimal demo using Spring Boot + HTML</p>
+    </header>
+
+    <main>
+        <div class="card">
+            <h2>Welcome!</h2>
+            <p>This is a simple demonstration of a Java web application with:</p>
+            <ul>
+                <li>✅ Spring Boot backend</li>
+                <li>✅ REST API endpoints</li>
+                <li>✅ Simple HTML frontend</li>
+                <li>✅ Basic user management</li>
+            </ul>
+
+            <div class="buttons">
+                <a href="users.html" class="btn btn-primary">View Users</a>
+                <button onclick="testAPI()" class="btn btn-secondary">Test API</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>API Status</h3>
+            <div id="api-status">Click "Test API" to check connection</div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Built with ❤️ using Java Spring Boot</p>
+    </footer>
+</div>
+
+<script>
+    async function testAPI() {
+        const statusDiv = document.getElementById('api-status');
+        statusDiv.innerHTML = '🔄 Testing API connection...';
+
+        try {
+            const response = await fetch('/api/users');
+            const users = await response.json();
+            statusDiv.innerHTML = `✅ API working! Found ${users.length} users`;
+            statusDiv.className = 'success';
+        } catch (error) {
+            statusDiv.innerHTML = '❌ API connection failed';
+            statusDiv.className = 'error';
+        }
+    }
+</script>
+</body>
+</html>
